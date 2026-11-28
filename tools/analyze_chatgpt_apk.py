@@ -135,7 +135,7 @@ def main():
                     if any(x.lower() in clsdesc.lower() for x in rmcp_class_names) or class_has_rmcp_token or is_manifest_activity or is_manifest_service or is_target_voice_service or intent_methods:
                         selected_class_dump.append(f"\n### CLASS {apk_path.name} classes{dex_index+1}.dex {clsdesc}")
                         dump_methods = [(cm, list(cm.get_code().get_bc().get_instructions()) if cm.get_code() is not None else [])
-                                        for cm in cls.get_methods()] if (is_manifest_activity or is_manifest_service or is_target_voice_service) else intent_methods
+                                        for cm in cls.get_methods()] if (is_manifest_activity or is_manifest_service or is_target_voice_service or any(x.lower() in clsdesc.lower() for x in rmcp_class_names) or class_has_rmcp_token) else intent_methods
                         for cm, ins in dump_methods:
                             if is_target_voice_service:
                                 voice_service_dump.append(f"\\n### CLASS {apk_path.name} classes{dex_index+1}.dex {clsdesc}")
@@ -196,7 +196,7 @@ def main():
     write("selected_classes_full.txt", "\n".join(selected_class_dump) + "\n")
     write("server_reference_methods.txt", "\n".join(server_reference_methods) + "\n")
     write("handshake_callers.txt", "\n".join(handshake_callers) + "\n")
-    write("server_xref_candidates.txt", "\\n".join(server_xref_candidates) + "\\n")
+    write("server_xref_candidates.txt", "\n".join(server_xref_candidates) + "\n")
     print(f"Inspected {len(apk_paths)} APK(s); string hits={len(dex_lines)}; methods={len(method_lines)}")
 
 if __name__ == "__main__":
