@@ -1,6 +1,12 @@
 name: Focused PROCESS_TEXT inspection
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - apk-analysis-20261126
+    paths:
+      - tools/inspect_process_text_result.py
+      - .github/workflows/inspect-process-text-result.yml
 permissions:
   contents: read
 jobs:
