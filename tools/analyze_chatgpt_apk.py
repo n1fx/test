@@ -47,6 +47,8 @@ def main():
     server_reference_methods = []
     handshake_callers = []
     selected_class_dump = []
+    feature_flag_class_dump = []
+    feature_flag_xrefs = []
     voice_service_dump = []
     activity_component_lines = []
     service_component_lines = []
@@ -107,6 +109,15 @@ def main():
                         for cm in cls.get_methods() if cm.get_code() is not None
                         for ins in cm.get_code().get_bc().get_instructions()
                     )
+                    if any(key in clsdesc for key in ("Lxfz;", "Lgh5;", "Lpf5;")):
+                        feature_flag_class_dump.append(f"\n### FLAG_CLASS {apk_path.name} classes{dex_index+1}.dex {clsdesc}")
+                        feature_flag_class_dump.append("FIELDS:")
+                        feature_flag_class_dump.extend(f"  {field.get_name()} {field.get_descriptor()}" for field in cls.get_fields())
+                        for flag_method in cls.get_methods():
+                            flag_code = flag_method.get_code()
+                            feature_flag_class_dump.append(f"\n## {flag_method.get_name()}{flag_method.get_descriptor()}")
+                            if flag_code is not None:
+                                feature_flag_class_dump.extend(f"  {i.get_name()} {i.get_output()}" for i in flag_code.get_bc().get_instructions())
                     intent_tokens = ("android.intent.action.SEND", "android.intent.action.SEND_MULTIPLE",
                                      "android.intent.action.PROCESS_TEXT", "android.intent.extra.PROCESS_TEXT",
                                      "android.intent.extra.TEXT")
@@ -145,6 +156,12 @@ def main():
                             selected_class_dump.extend(f"  {i.get_name()} {i.get_output()}" for i in ins)
                     for method in cls.get_methods():
                         code = method.get_code()
+                        if code is not None:
+                            xref_ins = [i for i in code.get_bc().get_instructions()
+                                        if any(k in i.get_output() for k in ("Lxfz;", "Lgh5;", "Lpf5;"))]
+                            if xref_ins:
+                                feature_flag_xrefs.append(f"\n### {apk_path.name} classes{dex_index+1}.dex {method.get_class_name()}->{method.get_name()}{method.get_descriptor()}")
+                                feature_flag_xrefs.extend(f"  {i.get_name()} {i.get_output()}" for i in xref_ins)
                         if code is None:
                             continue
                         insns = list(code.get_bc().get_instructions())
@@ -194,6 +211,8 @@ def main():
     write("mcp_executor_methods_disassembly.txt", "\n".join(disassembly) + "\n")
     write("target_method_full.txt", "\n".join(full_target_methods) + "\n")
     write("selected_classes_full.txt", "\n".join(selected_class_dump) + "\n")
+    write("feature_flag_classes.txt", "\n".join(feature_flag_class_dump) + "\n")
+    write("feature_flag_xrefs.txt", "\n".join(feature_flag_xrefs) + "\n")
     write("server_reference_methods.txt", "\n".join(server_reference_methods) + "\n")
     write("handshake_callers.txt", "\n".join(handshake_callers) + "\n")
     write("server_xref_candidates.txt", "\n".join(server_xref_candidates) + "\n")
