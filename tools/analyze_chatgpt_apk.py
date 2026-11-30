@@ -162,6 +162,9 @@ def main():
                             if xref_ins:
                                 feature_flag_xrefs.append(f"\n### {apk_path.name} classes{dex_index+1}.dex {method.get_class_name()}->{method.get_name()}{method.get_descriptor()}")
                                 feature_flag_xrefs.extend(f"  {i.get_name()} {i.get_output()}" for i in xref_ins)
+                            if code is not None and any(k in i.get_output() for i in code.get_bc().get_instructions() for k in ("Lxfz;->g", "Lxfz;->h", "Lxfz;->i")):
+                                feature_flag_xrefs.append("  [FULL_METHOD_BODY]")
+                                feature_flag_xrefs.extend(f"  {i.get_name()} {i.get_output()}" for i in code.get_bc().get_instructions())
                         if code is None:
                             continue
                         insns = list(code.get_bc().get_instructions())
