@@ -50,6 +50,7 @@ def main():
     feature_flag_class_dump = []
     feature_flag_xrefs = []
     flag_flow_methods = []
+    flag_provider_methods = []
     voice_service_dump = []
     activity_component_lines = []
     service_component_lines = []
@@ -158,6 +159,11 @@ def main():
                     for method in cls.get_methods():
                         code = method.get_code()
                         if code is not None:
+                            provider_descriptor = f"{method.get_class_name()}->{method.get_name()}{method.get_descriptor()}"
+                            if method.get_class_name() in ("Ln9s;", "Lyj30;"):
+                                flag_provider_methods.append(f"\\n### {apk_path.name} classes{dex_index+1}.dex {provider_descriptor}")
+                                flag_provider_methods.extend(f"  {ins.get_name()} {ins.get_output()}" for ins in code.get_bc().get_instructions())
+                        if code is not None:
                             flow_ins = list(code.get_bc().get_instructions())
                             flow_descriptor = f"{method.get_class_name()}->{method.get_name()}{method.get_descriptor()}"
                             if method.get_class_name() == "Lzfz;" or any(
@@ -227,6 +233,7 @@ def main():
     write("feature_flag_classes.txt", "\n".join(feature_flag_class_dump) + "\n")
     write("feature_flag_xrefs.txt", "\n".join(feature_flag_xrefs) + "\n")
     write("flag_flow_methods.txt", "\n".join(flag_flow_methods) + "\n")
+    write("flag_provider_methods.txt", "\n".join(flag_provider_methods) + "\n")
     write("server_reference_methods.txt", "\n".join(server_reference_methods) + "\n")
     write("handshake_callers.txt", "\n".join(handshake_callers) + "\n")
     write("server_xref_candidates.txt", "\n".join(server_xref_candidates) + "\n")
