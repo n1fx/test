@@ -5,16 +5,212 @@
   sput-object v2, Lxfz;->g Lej30;
   sput-object v2, Lxfz;->h Lej30;
   sput-object v0, Lxfz;->i Lej30;
+  [FULL_METHOD_BODY]
+  new-instance v0, Lxfz;
+  invoke-direct v0, Ln9s;-><init>()V
+  sput-object v0, Lxfz;->f Lxfz;
+  sget-object v1, Lcx2;->k2 Lcx2;
+  const-string v2, "use_handle_rmcp"
+  const/4 v3, 0
+  invoke-virtual v0, v2, v3, v1, Ln9s;->c(Ljava/lang/String; Z Lvzc0;)Lej30;
+  move-result-object v2
+  sput-object v2, Lxfz;->g Lej30;
+  const-string v2, "profile_controls_enabled"
+  invoke-virtual v0, v2, v3, v1, Ln9s;->c(Ljava/lang/String; Z Lvzc0;)Lej30;
+  move-result-object v2
+  sput-object v2, Lxfz;->h Lej30;
+  const-string v2, "assistant_connection_enabled"
+  invoke-virtual v0, v2, v3, v1, Ln9s;->c(Ljava/lang/String; Z Lvzc0;)Lej30;
+  move-result-object v0
+  sput-object v0, Lxfz;->i Lej30;
+  return-void 
 
 ### base.apk classes1.dex Lke7;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
   sget-object v0, Lxfz;->f Lxfz;
   sget-object v11, Lxfz;->h Lej30;
   sget-object v2, Lxfz;->f Lxfz;
   sget-object v11, Lxfz;->h Lej30;
+  [FULL_METHOD_BODY]
+  move-object/from16 v0, v17
+  iget-byte v1, v0, Lke7;->n B
+  sget-object v2, Li1a1;->a Li1a1;
+  const-string v3, "call to 'resume' before 'invoke' with coroutine"
+  sget-object v4, Lbrv;->a Lbrv;
+  iget-object v5, v0, Lke7;->q Ljava/lang/Object;
+  const/4 v6, 2
+  const/4 v8, 0
+  const/4 v9, 1
+  packed-switch v1, +0000109h
+  check-cast v5, Lkx90;
+  iget-boolean v1, v0, Lke7;->o Z
+  if-eqz v1, +00dh
+  if-ne v1, v9, +006h
+  invoke-static/range v18, Leur;->N(Ljava/lang/Object;)V
+  goto +59h
+  invoke-static v3, Ler;->h(Ljava/lang/String;)V
+  move-object v2, v8
+  goto +54h
+  invoke-static/range v18, Leur;->N(Ljava/lang/Object;)V
+  iget-object v1, v5, Lkx90;->a Lzcb0;
+  iget-object v3, v1, Lzcb0;->e Luc51;
+  iget-object v1, v1, Lzcb0;->b Lhjr;
+  iget-object v1, v1, Lhjr;->a Lgm3;
+  iget-object v1, v1, Lgm3;->e Luc51;
+  iget-object v10, v5, Lkx90;->b Latt;
+  iget-object v10, v10, Latt;->e Lsc51;
+  iget-object v11, v5, Lkx90;->c Llpg;
+  iget-object v11, v11, Llpg;->a Luc51;
+  iget-object v12, v5, Lkx90;->d Lzdt;
+  invoke-interface v12, Lzdt;->a()Lem50;
+  move-result-object v12
+  iget-object v13, v5, Lkx90;->f Lbt11;
+  iget-object v13, v13, Lbt11;->f Lakl;
+  iget-object v14, v5, Lkx90;->g Lbsx0;
+  iget-object v14, v14, Lbsx0;->n Lj1e;
+  iget-boolean v15, v0, Lke7;->p Z
+  const/16 v16, 0
+  const/4 v7, 7
+  new-array v7, v7, [Lem50;
+  aput-object v3, v7, v16
+  aput-object v1, v7, v9
+  aput-object v10, v7, v6
+  const/4 v1, 3
+  aput-object v11, v7, v1
+  const/4 v1, 4
+  aput-object v12, v7, v1
+  const/4 v1, 5
+  aput-object v13, v7, v1
+  const/4 v1, 6
+  aput-object v14, v7, v1
+  new-instance v1, Lix90;
+  invoke-direct v1, v7, v5, v15, Lix90;-><init>([Lem50; Lkx90; Z)V
+  invoke-static v1, Lwv2;->q(Lem50;)Lem50;
+  move-result-object v1
+  new-instance v3, Lgw9;
+  invoke-direct v3, v5, v8, v9, Lgw9;-><init>(Ljava/lang/Object; Lj2t; B)V
+  iput-boolean v9, v0, Lke7;->o Z
+  invoke-static v1, v3, v0, Lz8v;->w(Lem50; Lkotlin/jvm/functions/Function2; Lj2t;)Ljava/lang/Object;
+  move-result-object v0
+  if-ne v0, v4, +003h
+  move-object v2, v4
+  return-object v2
+  const/16 v16, 0
+  check-cast v5, Lne7;
+  iget-object v10, v5, Lne7;->e Lyj30;
+  iget-object v1, v5, Lne7;->f Lp3d0;
+  iget-boolean v7, v0, Lke7;->p Z
+  iget-boolean v11, v0, Lke7;->o Z
+  if-eqz v11, +00fh
+  if-ne v11, v9, +008h
+  invoke-static/range v18, Leur;->N(Ljava/lang/Object;)V
+  goto +3dh
+  move-exception v0
+  goto +63h
+  invoke-static v3, Ler;->h(Ljava/lang/String;)V
+  move-object v2, v8
+  goto +5dh
+  invoke-static/range v18, Leur;->N(Ljava/lang/Object;)V
+  if-nez v7, +003h
+  goto +57h
+  iget-object v3, v5, Lne7;->d Lhy50;
+  iget-object v3, v3, Lhy50;->d Lsc51;
+  new-instance v11, Li6;
+  invoke-direct v11, v5, v8, v6, Li6;-><init>(Ljava/lang/Object; Lj2t; B)V
+  invoke-static v11, Leur;->i(Lkotlin/jvm/functions/Function2;)Lvmc;
+  move-result-object v8
+  new-array v6, v6, [Lem50;
+  aput-object v3, v6, v16
+  aput-object v8, v6, v9
+  invoke-static v6, Lfp50;->c([Lem50;)Lveg;
+  move-result-object v3
+  new-instance v6, Lje7;
+  move/from16 v8, v16
+  invoke-direct v6, v3, v8, Lje7;-><init>(Ljava/lang/Object; B)V
+  new-instance v3, Lfe7;
+  invoke-direct v3, v5, v8, Lfe7;-><init>(Ljava/lang/Object; B)V
+  iput-boolean v7, v0, Lke7;->p Z
+  iput-boolean v9, v0, Lke7;->o Z
+  invoke-virtual v6, v3, v0, Lje7;->a(Lgm50; Lj2t;)Ljava/lang/Object;
+  move-result-object v0
+  if-ne v0, v4, +004h
+  move-object v2, v4
+  goto +28h
+  invoke-interface v1, Lp3d0;->isInitialized()Z
+  move-result v0
+  if-eqz v0, +023h
+  sget-object v0, Lxfz;->f Lxfz;
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v11, Lxfz;->h Lej30;
+  const/4 v14, 0
+  const/16 v15, 12
+  const/4 v12, 0
+  const/4 v13, 0
+  invoke-static/range v10 ... v15, Lyj30;->F(Lyj30; Lw7q0; Z Z Ln230; I)Ljava/lang/Object;
+  move-result-object v0
+  check-cast v0, Ljava/lang/Boolean;
+  invoke-virtual v0, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v0
+  if-nez v0, +00bh
+  invoke-interface v1, Lp3d0;->getValue()Ljava/lang/Object;
+  move-result-object v0
+  check-cast v0, Lyfz;
+  invoke-virtual v0, Lyfz;->b()V
+  return-object v2
+  invoke-interface v1, Lp3d0;->isInitialized()Z
+  move-result v2
+  if-eqz v2, +023h
+  sget-object v2, Lxfz;->f Lxfz;
+  invoke-virtual v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v11, Lxfz;->h Lej30;
+  const/4 v14, 0
+  const/16 v15, 12
+  const/4 v12, 0
+  const/4 v13, 0
+  invoke-static/range v10 ... v15, Lyj30;->F(Lyj30; Lw7q0; Z Z Ln230; I)Ljava/lang/Object;
+  move-result-object v2
+  check-cast v2, Ljava/lang/Boolean;
+  invoke-virtual v2, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v2
+  if-nez v2, +00bh
+  invoke-interface v1, Lp3d0;->getValue()Ljava/lang/Object;
+  move-result-object v1
+  check-cast v1, Lyfz;
+  invoke-virtual v1, Lyfz;->b()V
+  throw v0
+  nop 
+  packed-switch-payload 0
 
 ### base.apk classes1.dex Lzfz;->invoke()Ljava/lang/Object;
   sget-object v0, Lxfz;->f Lxfz;
   sget-object v2, Lxfz;->g Lej30;
+  [FULL_METHOD_BODY]
+  iget-byte v0, v7, Lzfz;->a B
+  packed-switch v0, +0000030h
+  sget-object v0, Lc4s;->f Lc4s;
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v0, Lc4s;->n Lhj30;
+  const/4 v1, 0
+  const/16 v2, 14
+  iget-object v7, v7, Lzfz;->b Lyj30;
+  invoke-static v7, v0, v1, v2, Lyj30;->z(Lyj30; Lv940; Z I)Z
+  move-result v7
+  invoke-static v7, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  move-result-object v7
+  return-object v7
+  sget-object v0, Lxfz;->f Lxfz;
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v2, Lxfz;->g Lej30;
+  const/4 v5, 0
+  const/16 v6, 14
+  iget-object v1, v7, Lzfz;->b Lyj30;
+  const/4 v3, 0
+  const/4 v4, 0
+  invoke-static/range v1 ... v6, Lyj30;->F(Lyj30; Lw7q0; Z Z Ln230; I)Ljava/lang/Object;
+  move-result-object v7
+  check-cast v7, Ljava/lang/Boolean;
+  invoke-virtual v7, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  return-object v7
+  packed-switch-payload 0
 
 ### base.apk classes5.dex Lgg;->invoke()Ljava/lang/Object;
   sget-object v0, Lpf5;->a Lpf5;
@@ -82,6 +278,33 @@
 ### base.apk classes7.dex Lssn0;->b()Z
   sget-object v0, Lxfz;->f Lxfz;
   sget-object v2, Lxfz;->h Lej30;
+  [FULL_METHOD_BODY]
+  sget-object v0, Lxfz;->f Lxfz;
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v2, Lxfz;->h Lej30;
+  const/4 v5, 0
+  const/16 v6, 14
+  iget-object v1, v7, Lssn0;->a Lyj30;
+  const/4 v3, 0
+  const/4 v4, 0
+  invoke-static/range v1 ... v6, Lyj30;->F(Lyj30; Lw7q0; Z Z Ln230; I)Ljava/lang/Object;
+  move-result-object v0
+  check-cast v0, Ljava/lang/Boolean;
+  invoke-virtual v0, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v0
+  if-eqz v0, +014h
+  iget-object v7, v7, Lssn0;->b Lagz;
+  iget-object v7, v7, Lagz;->a Lkt61;
+  invoke-virtual v7, Lkt61;->getValue()Ljava/lang/Object;
+  move-result-object v7
+  check-cast v7, Ljava/lang/Boolean;
+  invoke-virtual v7, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v7
+  if-nez v7, +004h
+  const/4 v7, 1
+  return v7
+  const/4 v7, 0
+  return v7
 
 ### base.apk classes8.dex Lmi;->invoke()Ljava/lang/Object;
   sget-object v0, Lpf5;->a Lpf5;
@@ -90,3 +313,155 @@
   sget-object v0, Lxfz;->f Lxfz;
   sget-object v5, Lxfz;->h Lej30;
   sget-object v5, Lxfz;->i Lej30;
+  [FULL_METHOD_BODY]
+  iget-byte v0, v12, Lfe7;->a B
+  const/4 v1, 3
+  sget-object v2, Li1a1;->a Li1a1;
+  iget-object v3, v12, Lfe7;->b Ljava/lang/Object;
+  packed-switch v0, +0000117h
+  check-cast v13, Lq3q0;
+  invoke-virtual v12, v13, v14, Lfe7;->b(Lq3q0; Lj2t;)Ljava/lang/Object;
+  move-result-object v12
+  return-object v12
+  check-cast v13, Ljava/lang/Boolean;
+  invoke-virtual v13, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v12
+  check-cast v3, Lhgx0;
+  iget-object v13, v3, Lhgx0;->r2 Lbnx0;
+  new-instance v14, Lkfd;
+  invoke-direct v14, v1, v12, Lkfd;-><init>(B Z)V
+  invoke-virtual v13, v14, Lbnx0;->M(Lkotlin/jvm/functions/Function1;)V
+  return-object v2
+  check-cast v13, Lgsp0;
+  invoke-virtual v12, v13, v14, Lfe7;->a(Lgsp0; Lj2t;)Ljava/lang/Object;
+  move-result-object v12
+  return-object v12
+  check-cast v13, Ljava/lang/String;
+  check-cast v3, Lscl0;
+  invoke-virtual v3, v1, v13, Lscl0;->a0(I Ljava/lang/String;)V
+  return-object v2
+  check-cast v13, Llye0;
+  sget-object v12, Llye0;->c Llye0;
+  invoke-virtual v13, v12, Ljava/lang/Enum;->compareTo(Ljava/lang/Enum;)I
+  move-result v12
+  if-gtz v12, +009h
+  check-cast v3, Ljv70;
+  iget-object v12, v3, Ljv70;->o Lwt70;
+  invoke-virtual v3, v12, Ljv70;->z1(Lwt70;)V
+  return-object v2
+  check-cast v13, Lgt10;
+  check-cast v3, Lgbk0;
+  invoke-interface v3, Lzb51;->getValue()Ljava/lang/Object;
+  move-result-object v12
+  check-cast v12, Lkotlin/jvm/functions/Function1;
+  invoke-interface v12, v13, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+  return-object v2
+  check-cast v13, Ljava/lang/Boolean;
+  invoke-virtual v13, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v9
+  check-cast v3, Lwzx;
+  iget-object v12, v3, Lwzx;->p Luc51;
+  invoke-virtual v12, Luc51;->getValue()Ljava/lang/Object;
+  move-result-object v13
+  move-object v4, v13
+  check-cast v4, Lru01;
+  const/4 v10, 0
+  const/16 v11, 95
+  const/4 v5, 0
+  const/4 v6, 0
+  const/4 v7, 0
+  const/4 v8, 0
+  invoke-static/range v4 ... v11, Lru01;->a(Lru01; Ljava/util/List; Lryq0; Z Z Z Z I)Lru01;
+  move-result-object v14
+  invoke-virtual v12, v13, v14, Luc51;->l(Ljava/lang/Object; Ljava/lang/Object;)Z
+  move-result v13
+  if-eqz v13, -016h
+  return-object v2
+  check-cast v13, Ljava/lang/Boolean;
+  invoke-virtual v13, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  check-cast v3, Llxx;
+  iget-object v12, v3, Llxx;->p Lkotlin/jvm/functions/Function2;
+  iget-object v13, v3, Llxx;->x Lsq50;
+  iget-object v13, v13, Lsq50;->b Lkotlin/jvm/functions/Function0;
+  invoke-interface v13, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+  move-result-object v13
+  check-cast v13, Lgxq0;
+  iget-object v13, v13, Lgxq0;->f Lpay0;
+  sget-object v14, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+  invoke-interface v12, v13, v14, Lkotlin/jvm/functions/Function2;->invoke(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+  return-object v2
+  check-cast v13, Ljava/lang/Number;
+  invoke-virtual v13, Ljava/lang/Number;->floatValue()F
+  move-result v12
+  check-cast v3, Lr3k;
+  iget-object v13, v3, Lr3k;->c Lgbk0;
+  new-instance v14, Lb4k;
+  invoke-direct v14, v12, Lb4k;-><init>(F)V
+  invoke-interface v13, v14, Lgbk0;->setValue(Ljava/lang/Object;)V
+  return-object v2
+  check-cast v13, Li1a1;
+  check-cast v3, Lm6f;
+  iget-object v12, v3, Lm6f;->h Larb;
+  invoke-interface v12, v2, Lo711;->p(Ljava/lang/Object;)Ljava/lang/Object;
+  return-object v2
+  check-cast v13, Ljava/lang/Boolean;
+  invoke-virtual v13, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  check-cast v3, Lne7;
+  iget-object v4, v3, Lne7;->e Lyj30;
+  iget-object v12, v3, Lne7;->a Landroid/app/Application;
+  invoke-static v12, Ldfx;->l(Landroid/content/Context;)Z
+  move-result v12
+  iget-object v13, v3, Lne7;->f Lp3d0;
+  invoke-interface v13, Lp3d0;->isInitialized()Z
+  move-result v14
+  if-nez v12, +005h
+  if-nez v14, +003h
+  goto +56h
+  sget-object v0, Lxfz;->f Lxfz;
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v5, Lxfz;->h Lej30;
+  const/4 v8, 0
+  const/16 v9, 12
+  const/4 v6, 1
+  const/4 v7, 0
+  invoke-static/range v4 ... v9, Lyj30;->F(Lyj30; Lw7q0; Z Z Ln230; I)Ljava/lang/Object;
+  move-result-object v1
+  move-object v10, v5
+  move v3, v6
+  check-cast v1, Ljava/lang/Boolean;
+  invoke-virtual v1, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v6
+  if-eqz v12, +019h
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  sget-object v5, Lxfz;->i Lej30;
+  const/4 v8, 0
+  const/16 v9, 12
+  const/4 v7, 0
+  invoke-static/range v4 ... v9, Lyj30;->F(Lyj30; Lw7q0; Z Z Ln230; I)Ljava/lang/Object;
+  move-result-object v12
+  check-cast v12, Ljava/lang/Boolean;
+  invoke-virtual v12, Ljava/lang/Boolean;->booleanValue()Z
+  move-result v12
+  if-eqz v12, +004h
+  move v12, v3
+  goto +2h
+  const/4 v12, 0
+  if-nez v12, +005h
+  if-nez v14, +003h
+  goto +1fh
+  invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  invoke-static v4, v10, Lyj30;->q(Lyj30; Lw7q0;)V
+  if-eqz v6, +003h
+  goto +16h
+  if-eqz v12, +00ch
+  invoke-interface v13, Lp3d0;->getValue()Ljava/lang/Object;
+  move-result-object v12
+  check-cast v12, Lyfz;
+  invoke-virtual v12, Lyfz;->a()V
+  goto +ah
+  invoke-interface v13, Lp3d0;->getValue()Ljava/lang/Object;
+  move-result-object v12
+  check-cast v12, Lyfz;
+  invoke-virtual v12, Lyfz;->b()V
+  return-object v2
+  packed-switch-payload 0 1 2 3 4 5 6 7 8 9
