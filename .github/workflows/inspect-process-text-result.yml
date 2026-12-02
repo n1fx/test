@@ -8,6 +8,7 @@ on:
       - tools/inspect_process_text_result.py
       - tools/model_output_crossscan.py
       - tools/model_to_accessibility_trace.py
+      - tools/focused_semantics_text_trace.py
       - .github/workflows/inspect-process-text-result.yml
 permissions:
   contents: read
@@ -37,6 +38,8 @@ jobs:
         run: python tools/model_output_crossscan.py
       - name: Trace model into accessibility output
         run: python tools/model_to_accessibility_trace.py
+      - name: Extract complete Compose semantics methods
+        run: python tools/focused_semantics_text_trace.py
       - name: Publish report in job summary
         run: |
           echo '## PROCESS_TEXT inspection report' >> "$GITHUB_STEP_SUMMARY"
@@ -45,6 +48,8 @@ jobs:
           cat analysis/model_output_crossscan.txt >> "$GITHUB_STEP_SUMMARY"
           echo '## Model to accessibility trace' >> "$GITHUB_STEP_SUMMARY"
           cat analysis/model_to_accessibility_trace.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '## Complete Compose semantics trace' >> "$GITHUB_STEP_SUMMARY"
+          cat analysis/focused_semantics_text_trace.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
