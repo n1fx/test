@@ -12,6 +12,7 @@ on:
       - tools/message_to_semantics_xref.py
       - tools/accessibility_text_sink_trace.py
       - tools/conversation_renderer_trace.py
+      - tools/message_renderer_semantics_writers.py
       - .github/workflows/inspect-process-text-result.yml
 permissions:
   contents: read
@@ -49,6 +50,8 @@ jobs:
         run: python tools/accessibility_text_sink_trace.py
       - name: Trace conversation renderer closures
         run: python tools/conversation_renderer_trace.py
+      - name: Trace message renderer text writers
+        run: python tools/message_renderer_semantics_writers.py
       - name: Publish report in job summary
         run: |
           for report in analysis/*.txt; do
