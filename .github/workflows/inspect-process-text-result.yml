@@ -10,6 +10,7 @@ on:
       - tools/model_to_accessibility_trace.py
       - tools/focused_semantics_text_trace.py
       - tools/message_to_semantics_xref.py
+      - tools/accessibility_text_sink_trace.py
       - .github/workflows/inspect-process-text-result.yml
 permissions:
   contents: read
@@ -43,6 +44,8 @@ jobs:
         run: python tools/focused_semantics_text_trace.py
       - name: Trace message model into text semantics
         run: python tools/message_to_semantics_xref.py
+      - name: Trace AccessibilityNodeInfo text sink
+        run: python tools/accessibility_text_sink_trace.py
       - name: Publish report in job summary
         run: |
           echo '## PROCESS_TEXT inspection report' >> "$GITHUB_STEP_SUMMARY"
@@ -55,6 +58,8 @@ jobs:
           cat analysis/focused_semantics_text_trace.txt >> "$GITHUB_STEP_SUMMARY"
           echo '## Message model to text semantics cross-reference' >> "$GITHUB_STEP_SUMMARY"
           cat analysis/message_to_semantics_xref.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '## AccessibilityNodeInfo text sink trace' >> "$GITHUB_STEP_SUMMARY"
+          cat analysis/accessibility_text_sink_trace.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
