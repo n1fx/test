@@ -11,6 +11,7 @@ on:
       - tools/focused_semantics_text_trace.py
       - tools/message_to_semantics_xref.py
       - tools/accessibility_text_sink_trace.py
+      - tools/conversation_renderer_trace.py
       - .github/workflows/inspect-process-text-result.yml
 permissions:
   contents: read
@@ -46,20 +47,14 @@ jobs:
         run: python tools/message_to_semantics_xref.py
       - name: Trace AccessibilityNodeInfo text sink
         run: python tools/accessibility_text_sink_trace.py
+      - name: Trace conversation renderer closures
+        run: python tools/conversation_renderer_trace.py
       - name: Publish report in job summary
         run: |
-          echo '## PROCESS_TEXT inspection report' >> "$GITHUB_STEP_SUMMARY"
-          cat analysis/process_text_result_inspection.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '## Targeted model/output cross-scan' >> "$GITHUB_STEP_SUMMARY"
-          cat analysis/model_output_crossscan.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '## Model to accessibility trace' >> "$GITHUB_STEP_SUMMARY"
-          cat analysis/model_to_accessibility_trace.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '## Complete Compose semantics trace' >> "$GITHUB_STEP_SUMMARY"
-          cat analysis/focused_semantics_text_trace.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '## Message model to text semantics cross-reference' >> "$GITHUB_STEP_SUMMARY"
-          cat analysis/message_to_semantics_xref.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '## AccessibilityNodeInfo text sink trace' >> "$GITHUB_STEP_SUMMARY"
-          cat analysis/accessibility_text_sink_trace.txt >> "$GITHUB_STEP_SUMMARY"
+          for report in analysis/*.txt; do
+            echo "## $(basename "$report")" >> "$GITHUB_STEP_SUMMARY"
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          done
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
