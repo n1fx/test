@@ -7,6 +7,7 @@ on:
     paths:
       - tools/inspect_process_text_result.py
       - tools/model_output_crossscan.py
+      - tools/model_to_accessibility_trace.py
       - .github/workflows/inspect-process-text-result.yml
 permissions:
   contents: read
@@ -34,12 +35,16 @@ jobs:
         run: python tools/inspect_process_text_result.py
       - name: Run targeted model/output cross-scan
         run: python tools/model_output_crossscan.py
+      - name: Trace model into accessibility output
+        run: python tools/model_to_accessibility_trace.py
       - name: Publish report in job summary
         run: |
           echo '## PROCESS_TEXT inspection report' >> "$GITHUB_STEP_SUMMARY"
           cat analysis/process_text_result_inspection.txt >> "$GITHUB_STEP_SUMMARY"
           echo '## Targeted model/output cross-scan' >> "$GITHUB_STEP_SUMMARY"
           cat analysis/model_output_crossscan.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '## Model to accessibility trace' >> "$GITHUB_STEP_SUMMARY"
+          cat analysis/model_to_accessibility_trace.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
